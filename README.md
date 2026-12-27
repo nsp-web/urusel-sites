@@ -2,7 +2,7 @@
 
 - [Личная жизнь, версия от 33 €](EXT-urusel-2027/index.html)
 - [Личная жизнь, версия за 21 €](EXT-urusel-love-2027/index.html)
-- [Карьера и финансы, 21 €](EXT-urusel-career-2027/index.html)
+- [Карьера и финансы, 21 € / 1 599 ₽](EXT-urusel-career-2027/index.html)
 
 Тексты находятся в `index.html`, оформление в `styles.css`, изображения в `assets/`. Страницы можно открыть локально без сборки.
 

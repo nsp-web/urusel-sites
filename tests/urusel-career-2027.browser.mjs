@@ -25,7 +25,8 @@ try {
     assert.equal(await page.locator('.steps > li').count(), 4);
     assert.match(await page.locator('#about').innerText(), /Полярная Звезда/);
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth), width);
-    const cta = page.getByRole('link', { name: 'Купить инструкцию за 21 €' });
+    const cta = page.getByRole('link', { name: 'Купить инструкцию за 21 € / 1 599 ₽' });
+    assert.equal(await cta.count(), 1);
     const box = await cta.boundingBox();
     assert.ok(box && box.x >= 0 && box.x + box.width <= width && box.height >= 44);
     assert.ok(await page.locator('.intro').evaluate(el => el.getBoundingClientRect().top < innerHeight), 'Introduction should peek below the hero');
@@ -35,7 +36,7 @@ try {
     await cta.press('Enter');
     assert.equal(new URL(page.url()).hash, '#purchase');
     assert.equal(await page.locator('#purchase').evaluate(el => el === document.activeElement), true);
-    assert.match((await page.locator('.offer-price').innerText()).replace(/\s+/g, ' '), /^21 €$/);
+    assert.match((await page.locator('.offer-price').innerText()).replace(/\s+/g, ' '), /^21 € \/ 1 599 ₽$/);
     assert.equal(await page.locator('a[href^="http"]').count(), 0, 'Do not use another offer’s checkout');
     await page.close();
   }
